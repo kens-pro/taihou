@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>子どもの可能性は思っているよりずっと広い</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff9f4;
+      --bg-2: #fff3ef;
+      --pink: #f3c6c6;
+      --pink-deep: #e8a8a8;
+      --mint: #cfe8e5;
+      --mint-deep: #9fcfca;
+      --ink: #333333;
+      --sub: #6d6d6d;
+      --white: #ffffff;
+      --shadow: 0 18px 50px rgba(96, 76, 60, 0.12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(243,198,198,.28), transparent 0 26%),
+        radial-gradient(circle at 85% 12%, rgba(207,232,229,.32), transparent 0 24%),
+        linear-gradient(180deg, #fffaf6 0%, #fff4ef 100%);
+      color: var(--ink);
+      font-family: 'Noto Sans JP', sans-serif;
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    .deck {
+      height: 100dvh;
+      width: 100%;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: 18px;
+      gap: 14px;
+    }
+
+    .topbar {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(255,255,255,.7);
+      backdrop-filter: blur(10px);
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.4;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-deep), var(--mint-deep));
+      flex: 0 0 10px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      justify-content: flex-end;
+    }
+
+    .progress-bar {
+      width: clamp(140px, 24vw, 280px);
+      height: 10px;
+      background: rgba(255,255,255,.8);
+      border-radius: 999px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.06);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink-deep), var(--mint-deep));
+      transition: width .35s ease;
+    }
+
+    .progress-text {
+      font-size: 14px;
+      color: var(--sub);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .viewport {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      position: relative;
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: translateX(30px) scale(.985);
+      pointer-events: none;
+      transition: opacity .45s ease, transform .45s ease;
+      display: grid;
+      align-items: stretch;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .card {
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(255,255,255,.84);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      min-height: 100%;
+      height: 100%;
+      padding: clamp(18px, 2.4vw, 34px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+      gap: clamp(16px, 2.2vw, 30px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto auto -110px -110px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(243,198,198,.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -100px -100px auto auto;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(207,232,229,.32), transparent 70%);
+      pointer-events: none;
+    }
+
+    .content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      z-index: 1;
+      min-height: 0;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      width: fit-content;
+      font-size: 14px;
+      font-weight: 800;
+      color: #8e6464;
+      letter-spacing: .06em;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(243,198,198,.26);
+      line-height: 1.3;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      line-height: 1.22;
+      letter-spacing: .01em;
+      overflow-wrap: anywhere;
+    }
+
+    h1 { font-size: clamp(34px, 5.2vw, 64px); }
+    h2 { font-size: clamp(28px, 4vw, 48px); }
+    h3 { font-size: clamp(22px, 3vw, 34px); }
+
+    .lead {
+      font-size: clamp(16px, 1.8vw, 22px);
+      line-height: 1.75;
+      color: var(--ink);
+      max-width: 32em;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .lead.small { font-size: clamp(15px, 1.35vw, 19px); }
+    .muted { color: var(--sub); }
+    .accent { color: #b56e6e; }
+    .mint { color: #4d9189; }
+
+    .stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(240,228,220,.9);
+      border-radius: 18px;
+      font-size: clamp(16px, 1.45vw, 21px);
+      line-height: 1.7;
+      min-width: 0;
+    }
+
+    .bullet span:last-child {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow-wrap: anywhere;
+    }
+
+    .bullet .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(243,198,198,.55), rgba(207,232,229,.65));
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .visual {
+      display: grid;
+      place-items: center;
+      position: relative;
+      min-height: 320px;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .visual-card {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.65));
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 28px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.75);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 1.6vw, 18px);
+    }
+
+    .quote {
+      font-family: 'Zen Maru Gothic', sans-serif;
+      font-size: clamp(24px, 3vw, 40px);
+      line-height: 1.6;
+      text-align: center;
+      max-width: 12em;
+      overflow-wrap: anywhere;
+    }
+
+    .big-center {
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      max-width: 16em;
+    }
+
+    .highlight-box {
+      margin-top: 8px;
+      padding: 16px 18px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(243,198,198,.18), rgba(207,232,229,.22));
+      border: 1px solid rgba(235,226,218,.9);
+      font-size: clamp(16px, 1.35vw, 20px);
+      line-height: 1.72;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(137, 137, 137, .28);
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease;
+      padding: 0;
+      flex: 0 0 10px;
+    }
+
+    .dot.active {
+      background: linear-gradient(135deg, var(--pink-deep), var(--mint-deep));
+      transform: scale(1.25);
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 10px 24px rgba(0,0,0,.08);
+      border: 1px solid rgba(255,255,255,.9);
+      transition: transform .2s ease, box-shadow .2s ease;
+      line-height: 1.2;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(243,198,198,.92), rgba(207,232,229,.95));
+    }
+
+    .hint {
+      font-size: 13px;
+      color: var(--sub);
+    }
+
+    .full-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      max-width: 520px;
+      max-height: min(46vh, 420px);
+    }
+
+    .soft-note {
+      position: absolute;
+      font-size: 28px;
+      opacity: .28;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .soft-note.one { top: 10%; left: 8%; }
+    .soft-note.two { top: 18%; right: 12%; animation-delay: .6s; }
+    .soft-note.three { bottom: 16%; right: 18%; animation-delay: 1.2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+
+    @media (max-width: 960px) {
+      .card {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        align-items: start;
+        height: auto;
+        min-height: 100%;
+      }
+
+      .content {
+        justify-content: flex-start;
+      }
+
+      .visual {
+        min-height: 200px;
+      }
+
+      .visual-card {
+        min-height: 200px;
+      }
+
+      .topbar, .footer {
+        gap: 10px;
+      }
+
+      .progress-wrap {
+        min-width: unset;
+      }
+
+      h1 { font-size: clamp(28px, 6.2vw, 46px); }
+      h2 { font-size: clamp(24px, 5vw, 36px); }
+      h3 { font-size: clamp(20px, 4vw, 28px); }
+      .lead { font-size: clamp(15px, 2vw, 18px); }
+      .bullet { font-size: clamp(15px, 1.9vw, 17px); }
+      .svg-wrap { max-height: min(30vh, 280px); }
+    }
+
+    @media (max-width: 820px) {
+      .scene-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      html, body {
+        overflow: hidden;
+      }
+
+      .deck {
+        padding: 6px;
+        gap: 6px;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-size: 10px;
+        padding: 7px 9px;
+        line-height: 1.35;
+      }
+
+      .progress-wrap {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+      }
+
+      .progress-bar {
+        flex: 1 1 auto;
+        width: auto;
+        height: 7px;
+      }
+
+      .progress-text {
+        font-size: 10px;
+      }
+
+      .viewport {
+        overflow: hidden;
+      }
+
+      .slide {
+        align-items: start;
+      }
+
+      .slide.active {
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding-right: 1px;
+      }
+
+      .card {
+        padding: 12px 10px 14px;
+        gap: 10px;
+        border-radius: 18px;
+        height: auto;
+        min-height: fit-content;
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+      }
+
+      .content {
+        gap: 10px;
+      }
+
+      .eyebrow {
+        font-size: 10px;
+        padding: 5px 8px;
+      }
+
+      h1 {
+        font-size: clamp(22px, 7vw, 30px);
+        line-height: 1.34;
+      }
+
+      h2 {
+        font-size: clamp(18px, 5.8vw, 24px);
+        line-height: 1.36;
+      }
+
+      h3 {
+        font-size: clamp(16px, 4.8vw, 20px);
+        line-height: 1.38;
+      }
+
+      .lead {
+        line-height: 1.58;
+        font-size: 13px;
+      }
+
+      .lead.small {
+        font-size: 12px;
+      }
+
+      .stack {
+        gap: 8px;
+        margin-top: 4px;
+      }
+
+      .bullet {
+        padding: 9px 10px;
+        font-size: 13px;
+        line-height: 1.45;
+        gap: 8px;
+        border-radius: 12px;
+      }
+
+      .bullet .icon {
+        width: 24px;
+        height: 24px;
+        flex-basis: 24px;
+        font-size: 13px;
+      }
+
+      .highlight-box {
+        font-size: 12px;
+        line-height: 1.5;
+        padding: 10px;
+        border-radius: 14px;
+      }
+
+      .visual {
+        min-height: 120px;
+      }
+
+      .visual-card {
+        min-height: 120px;
+        border-radius: 16px;
+        padding: 8px;
+      }
+
+      .svg-wrap {
+        max-height: min(19vh, 160px);
+      }
+
+      .quote {
+        font-size: clamp(18px, 5vw, 24px);
+        line-height: 1.45;
+      }
+
+      .footer {
+        gap: 6px;
+      }
+
+      .dots {
+        gap: 5px;
+      }
+
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .btn {
+        padding: 9px 11px;
+        font-size: 12px;
+      }
+
+      .hint {
+        display: none;
+      }
+
+      .dot {
+        width: 6px;
+        height: 6px;
+        flex-basis: 6px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .deck {
+        padding: 4px;
+        gap: 4px;
+      }
+
+      .brand {
+        font-size: 9px;
+        padding: 6px 8px;
+      }
+
+      .progress-text {
+        font-size: 9px;
+      }
+
+      .card {
+        padding: 10px 8px 12px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      h2 {
+        font-size: 17px;
+      }
+
+      h3 {
+        font-size: 15px;
+      }
+
+      .lead {
+        font-size: 12px;
+      }
+
+      .bullet {
+        font-size: 12px;
+        padding: 8px 9px;
+      }
+
+      .highlight-box {
+        font-size: 11px;
+        padding: 9px;
+      }
+
+      .visual {
+        min-height: 100px;
+      }
+
+      .visual-card {
+        min-height: 100px;
+        padding: 6px;
+      }
+
+      .svg-wrap {
+        max-height: min(16vh, 130px);
+      }
+
+      .quote {
+        font-size: 16px;
+      }
+
+      .btn {
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <header class="topbar">
+      <div class="brand"><span class="brand-dot"></span> 4〜5歳のパパママ向け / やさしく読めるHTMLスライド</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-text" id="progressText">1 / 10</div>
+      </div>
+    </header>
+
+    <main class="viewport">
+      <section class="slides" id="slides">
+
+        <article class="slide active">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">はじめに</span>
+              <h1>子どもの可能性は<br><span class="accent">思っているより</span><br>ずっと広いかも</h1>
+              <p class="lead">ピアノを始めるとき、パパママが感じる不安はとても自然です。でもその一方で、まだ見えていない未来もあります。</p>
+              <div class="highlight-box">このスライドは、<strong>「続かなかったらどうしよう」</strong>という不安を否定せず、<strong>「もし好きになったら？」</strong>という未来もやさしく見つめ直すために作りました。</div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <span class="soft-note one">♪</span>
+                <span class="soft-note two">♩</span>
+                <span class="soft-note three">♫</span>
+                <svg class="svg-wrap" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="ピアノの前に座る子どものイラスト">
+                  <rect x="28" y="55" width="464" height="290" rx="30" fill="#FFF6F0"/>
+                  <rect x="85" y="214" width="265" height="102" rx="18" fill="#2F2F32"/>
+                  <rect x="96" y="226" width="243" height="44" rx="10" fill="#F9F9F9"/>
+                  <rect x="105" y="226" width="18" height="44" fill="#2F2F32"/>
+                  <rect x="145" y="226" width="18" height="44" fill="#2F2F32"/>
+                  <rect x="187" y="226" width="18" height="44" fill="#2F2F32"/>
+                  <rect x="268" y="226" width="18" height="44" fill="#2F2F32"/>
+                  <rect x="309" y="226" width="18" height="44" fill="#2F2F32"/>
+                  <circle cx="387" cy="177" r="42" fill="#FFD9C9"/>
+                  <path d="M351 241c0-27 22-49 49-49s49 22 49 49v33h-98v-33z" fill="#F3C6C6"/>
+                  <rect x="391" y="265" width="16" height="55" rx="8" fill="#FFD9C9"/>
+                  <rect x="351" y="287" width="88" height="16" rx="8" fill="#E8A8A8"/>
+                  <rect x="116" y="316" width="22" height="62" rx="8" fill="#5A4037"/>
+                  <rect x="298" y="316" width="22" height="62" rx="8" fill="#5A4037"/>
+                  <rect x="360" y="311" width="54" height="14" rx="7" fill="#5A4037"/>
+                  <rect x="375" y="322" width="24" height="40" rx="8" fill="#CFE8E5"/>
+                  <circle cx="114" cy="112" r="18" fill="#CFE8E5"/>
+                  <circle cx="149" cy="86" r="10" fill="#F3C6C6"/>
+                  <circle cx="434" cy="100" r="12" fill="#CFE8E5"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">パパママの気持ち</span>
+              <h2>「続かなかったらどうしよう」と思うのは、<br><span class="accent">あたりまえのこと</span>です</h2>
+              <p class="lead">子どもにピアノを始めるとき、多くのパパママがまず考えるのは、こんなことではありませんか？これは慎重さであり、愛情でもあります。</p>
+              <div class="stack">
+                <div class="bullet"><span class="icon">?</span><span>もし続かなかったらどうしよう</span></div>
+                <div class="bullet"><span class="icon">?</span><span>思ったほど好きにならなかったらどうしよう</span></div>
+                <div class="bullet"><span class="icon">♡</span><span>だから最初は様子を見たい、という気持ちになる</span></div>
+              </div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <svg class="svg-wrap" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="悩む両親のイラスト">
+                  <rect x="24" y="40" width="472" height="320" rx="34" fill="#FDF6F2"/>
+                  <circle cx="183" cy="140" r="42" fill="#FFD9C9"/>
+                  <circle cx="334" cy="140" r="42" fill="#FFD9C9"/>
+                  <path d="M131 222c0-32 23-58 52-58s52 26 52 58v53H131v-53z" fill="#CFE8E5"/>
+                  <path d="M282 222c0-32 23-58 52-58s52 26 52 58v53H282v-53z" fill="#F3C6C6"/>
+                  <circle cx="183" cy="136" r="7" fill="#333"/>
+                  <circle cx="334" cy="136" r="7" fill="#333"/>
+                  <path d="M167 162c8-7 23-7 31 0" stroke="#8A5E5E" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M318 162c8-7 23-7 31 0" stroke="#8A5E5E" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M224 286c36-35 69-35 105 0" stroke="#C8B7AA" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M398 258c0-25 20-45 45-45" stroke="#B99292" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 14"/>
+                  <circle cx="451" cy="206" r="26" fill="#fff"/>
+                  <text x="438" y="214" font-size="28" fill="#A47373">?</text>
+                  <rect x="123" y="297" width="274" height="22" rx="11" fill="#EDE4DD"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">自然な判断</span>
+              <h2>「まずはコスパ重視で様子を見よう」<br>それも<span class="mint">やさしい判断</span>です</h2>
+              <p class="lead">いきなり大きな決断をするのではなく、失敗を減らしたい。親としてそう考えるのは、とても自然です。</p>
+              <div class="highlight-box">大切なのは、<strong>不安を持つこと自体が悪いわけではない</strong>ということです。<br>むしろ、それだけ子どものことを真剣に考えている証拠です。</div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <div class="quote">慎重さも、<br>立派な愛情。</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">心のクセ</span>
+              <h2>人は、<span class="accent">うまくいかない未来</span>を想像しやすい</h2>
+              <p class="lead">飽きてしまうかもしれない。練習しないかもしれない。途中でやめるかもしれない。こうした未来は、驚くほど簡単に思い浮かびます。</p>
+              <div class="stack">
+                <div class="bullet"><span class="icon">…</span><span>飽きてしまうかもしれない</span></div>
+                <div class="bullet"><span class="icon">…</span><span>練習しないかもしれない</span></div>
+                <div class="bullet"><span class="icon">…</span><span>途中でやめるかもしれない</span></div>
+              </div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <svg class="svg-wrap" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="頭の中で不安を想像するイラスト">
+                  <rect x="36" y="54" width="448" height="290" rx="32" fill="#FFF5F2"/>
+                  <circle cx="258" cy="205" r="80" fill="#F3C6C6" fill-opacity="0.44"/>
+                  <circle cx="258" cy="205" r="50" fill="#fff"/>
+                  <path d="M240 187c9-11 28-11 37 0" stroke="#A66E6E" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M239 229c12 9 28 9 38 0" stroke="#A66E6E" stroke-width="5" stroke-linecap="round"/>
+                  <text x="118" y="128" font-size="22" fill="#9B7B7B">やめるかも…</text>
+                  <text x="324" y="126" font-size="22" fill="#9B7B7B">練習しないかも…</text>
+                  <text x="154" y="306" font-size="22" fill="#9B7B7B">飽きるかも…</text>
+                  <path d="M212 133c-20-12-40-13-65-7" stroke="#C8A6A6" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 10"/>
+                  <path d="M306 135c19-13 40-14 64-8" stroke="#C8A6A6" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 10"/>
+                  <path d="M226 277c-17 9-33 16-57 17" stroke="#C8A6A6" stroke-width="4" stroke-linecap="round" stroke-dasharray="5 10"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">見落としがちなこと</span>
+              <h2>でも、<span class="mint">うまくいく未来</span>は<br>あまり想像していません</h2>
+              <p class="lead">実は反対側の未来もあります。音楽が好きになるかもしれない。発表会を楽しむかもしれない。「もっと弾きたい」と言い出すかもしれない。</p>
+              <div class="highlight-box">不安だけを見ると、選択はどんどん小さくなります。<br>でも希望の未来まで見えると、選択は少しずつ変わります。</div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <div class="quote">もし、<br><span class="mint">好きになったら？</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">こんな未来</span>
+              <h2>音楽が大好きになって、<br>目が<span class="accent">きらっと</span>輝いたら？</h2>
+              <p class="lead">ピアノの前で笑顔になる。発表会で楽しそうに弾く。「もう一回やる」と自分から言う。そんな成長は、始める前には見えません。</p>
+              <div class="stack">
+                <div class="bullet"><span class="icon">♪</span><span>ピアノの前で笑顔になる</span></div>
+                <div class="bullet"><span class="icon">★</span><span>発表会を楽しみにする</span></div>
+                <div class="bullet"><span class="icon">!</span><span>「もっと弾きたい」と自分から言う</span></div>
+              </div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <svg class="svg-wrap" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="楽しそうに弾く子どものイラスト">
+                  <rect x="22" y="45" width="476" height="308" rx="32" fill="#F7FCFB"/>
+                  <rect x="84" y="210" width="278" height="92" rx="18" fill="#33343A"/>
+                  <rect x="95" y="222" width="257" height="42" rx="10" fill="#FFF"/>
+                  <rect x="108" y="222" width="18" height="42" fill="#33343A"/>
+                  <rect x="150" y="222" width="18" height="42" fill="#33343A"/>
+                  <rect x="232" y="222" width="18" height="42" fill="#33343A"/>
+                  <rect x="273" y="222" width="18" height="42" fill="#33343A"/>
+                  <circle cx="392" cy="165" r="42" fill="#FFD9C9"/>
+                  <path d="M344 235c0-29 22-53 49-53s49 24 49 53v44h-98v-44z" fill="#FFD9D9"/>
+                  <path d="M376 167c9 10 23 10 32 0" stroke="#A66969" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="379" cy="152" r="5" fill="#333"/>
+                  <circle cx="408" cy="152" r="5" fill="#333"/>
+                  <path d="M350 272c26 6 48 6 86 0" stroke="#E8A8A8" stroke-width="14" stroke-linecap="round"/>
+                  <text x="84" y="105" font-size="42" fill="#E6A5A5">♪</text>
+                  <text x="130" y="88" font-size="28" fill="#8ABBB6">♩</text>
+                  <text x="435" y="108" font-size="34" fill="#8ABBB6">♫</text>
+                  <rect x="112" y="302" width="20" height="58" rx="8" fill="#5A4037"/>
+                  <rect x="307" y="302" width="20" height="58" rx="8" fill="#5A4037"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card" style="grid-template-columns: 1fr; background:
+            radial-gradient(circle at 15% 20%, rgba(255,216,191,.36), transparent 0 20%),
+            radial-gradient(circle at 85% 16%, rgba(243,198,198,.30), transparent 0 24%),
+            linear-gradient(135deg, rgba(255,251,248,.96), rgba(255,244,238,.92));">
+            <div class="content scene-grid" style="display:grid; grid-template-columns: minmax(0,1.05fr) minmax(260px,.95fr); gap: clamp(18px, 3vw, 34px); align-items:center; min-height:0;">
+              <div style="display:flex; flex-direction:column; justify-content:center; gap:16px; min-height:0;">
+                <span class="eyebrow">感情のピーク</span>
+                <p class="lead" style="max-width:28em;">少し想像してみてください。<br>あなたのお子さんが初めての発表会に出たとします。<br>会が終わったロビーでの出来事・・・</p>
+                <h2 style="font-size: clamp(28px, 4.2vw, 52px); line-height:1.2;">帰ろうとしていたとき、<br><span class="accent">ロビーで知らない紳士が</span><br>お母さんに近づいてきました。</h2>
+                <p class="lead" style="max-width:28em;">子どもは、まだ小さな一曲を弾いただけ。<br>親にとっては「よくがんばったね」で終わるはずの場面です。<br>そのとき突然、見知らぬ大人が足を止め、まっすぐこちらを見て声をかけます。</p>
+                <div class="highlight-box" style="margin-top:0; background: rgba(255,255,255,.7);">
+                  ただ褒めるだけではありません。<br>
+                  <strong>その子の中にある、まだ親も言葉にしていなかった可能性</strong>を、
+                  他人が先に見抜いてしまう。<br>
+                  そんな空気の場面です。
+                </div>
+              </div>
+              <div class="visual" style="min-height: 300px;">
+                <div class="visual-card" style="background: linear-gradient(180deg, rgba(255,253,251,.96), rgba(255,246,241,.84)); position:relative; overflow:hidden;">
+                  <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 35%, rgba(255,240,214,.8), transparent 0 34%), linear-gradient(180deg, rgba(255,255,255,.0), rgba(243,198,198,.12));"></div>
+                  <svg class="svg-wrap" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="発表会後に紳士が近づいてくる印象的なシーン">
+                    <defs>
+                      <linearGradient id="floor" x1="260" y1="250" x2="260" y2="388" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#F5E7DD"/>
+                        <stop offset="1" stop-color="#EED9CC"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="18" y="24" width="484" height="372" rx="34" fill="#FFF9F4"/>
+                    <rect x="44" y="48" width="432" height="178" rx="26" fill="#FFFDFB"/>
+                    <rect x="44" y="222" width="432" height="148" rx="0" fill="url(#floor)"/>
+                    <circle cx="116" cy="90" r="10" fill="#F3C6C6" opacity=".75"/>
+                    <circle cx="400" cy="80" r="8" fill="#CFE8E5" opacity=".7"/>
+                    <rect x="326" y="68" width="96" height="56" rx="12" fill="#FFF5ED" stroke="#EEDAD0"/>
+                    <text x="344" y="103" font-size="22" fill="#B07C7C">発表会</text>
+                    <ellipse cx="170" cy="304" rx="56" ry="15" fill="#D9C3B7" opacity=".45"/>
+                    <ellipse cx="344" cy="300" rx="64" ry="17" fill="#D9C3B7" opacity=".48"/>
+                    <circle cx="164" cy="200" r="34" fill="#FFD9C9"/>
+                    <path d="M124 253c0-24 18-44 40-44s40 20 40 44v56h-80v-56z" fill="#F3C6C6"/>
+                    <path d="M151 234c7 6 18 6 26 0" stroke="#A86C6C" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="154" cy="196" r="4.5" fill="#333"/>
+                    <circle cx="176" cy="196" r="4.5" fill="#333"/>
+                    <rect x="151" y="307" width="11" height="44" rx="5.5" fill="#D7A694"/>
+                    <rect x="168" y="307" width="11" height="44" rx="5.5" fill="#D7A694"/>
+                    <circle cx="346" cy="176" r="36" fill="#F0D1C1"/>
+                    <path d="M304 231c0-28 19-51 42-51s42 23 42 51v70h-84v-70z" fill="#B9C4D3"/>
+                    <path d="M323 168c8-16 39-25 49-5" stroke="#A7B2C1" stroke-width="12" stroke-linecap="round"/>
+                    <path d="M335 190c7 5 15 5 22 0" stroke="#7E6460" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cx="337" cy="182" r="4.3" fill="#333"/>
+                    <circle cx="357" cy="182" r="4.3" fill="#333"/>
+                    <path d="M202 272c35-27 64-29 102-5" stroke="#E2B9A8" stroke-width="10" stroke-linecap="round"/>
+                    <circle cx="253" cy="264" r="7" fill="#FFDCCF"/>
+                    <path d="M235 110c18-22 53-22 72 0" stroke="#E8C8B9" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 12"/>
+                    <path d="M228 126h93" stroke="#E8C8B9" stroke-width="6" stroke-linecap="round" stroke-dasharray="4 12"/>
+                    <g opacity=".92">
+                      <rect x="202" y="82" width="130" height="64" rx="18" fill="#FFFFFF"/>
+                      <text x="220" y="105" font-size="16" fill="#A96E6E">その子には</text>
+                      <text x="219" y="131" font-size="24" font-weight="700" fill="#B25D5D">光るものがある</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card full-grid" style="background:
+            radial-gradient(circle at 50% 10%, rgba(255,242,225,.95), transparent 0 28%),
+            radial-gradient(circle at 50% 100%, rgba(243,198,198,.20), transparent 0 36%),
+            linear-gradient(180deg, rgba(255,250,246,.98), rgba(255,243,236,.96));">
+            <div class="content big-center" style="margin:auto; text-align:center; max-width: 980px; gap:18px;">
+              <span class="eyebrow" style="margin: 0 auto; background: rgba(255,255,255,.8); color:#9a6767;">ロビーでのひとこと</span>
+              <div style="display:grid; gap:12px; padding: clamp(16px, 2.1vw, 24px); border-radius: 28px; background: rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.88); box-shadow: 0 18px 40px rgba(135,90,72,.08);">
+                <div style="font-family:'Zen Maru Gothic', sans-serif; font-size: clamp(30px, 5.4vw, 68px); line-height:1.12; color:#9e5f5f; text-shadow: 0 3px 0 rgba(255,255,255,.65);">「おたくのお子さんは、素晴らしい。」</div>
+                <div style="font-family:'Zen Maru Gothic', sans-serif; font-size: clamp(21px, 3.2vw, 38px); line-height:1.45; color:#4d4d4d; max-width: 16em; margin: 0 auto;">
+                  こんなところに埋もれる子ではありません。<br>
+                  <span style="display:inline-block; margin-top:10px; padding: 8px 18px; border-radius:999px; background: linear-gradient(135deg, rgba(243,198,198,.75), rgba(255,236,226,.96)); color:#8f5555; font-weight:700;">ぜひ来月から私のレッスンを受けましょう。</span>
+                </div>
+              </div>
+              <p class="lead small muted" style="max-width: 38em; margin: 0 auto;">この方がもし、有名な芸大の教授だったらどうでしょう。ただの社交辞令ではありません。<br>親がまだ半信半疑だった可能性に、他人が強い言葉で輪郭を与える瞬間です。<br>こんなことあるはずがないと思いますか？<br>想像するだけで、とても驚くのでは？</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">気づき</span>
+              <h2>驚くのは、<br><span class="mint">うまくいく未来</span>を<br>あまり想像していないから</h2>
+              <p class="lead">私たちは失敗の準備はします。けれど、うれしい未来の準備はあまりしません。だから、子どもの成長に驚くのです。</p>
+              <div class="highlight-box">もちろん、すべての子がピアニストになるわけではありません。<br>でも、未来は最初から決まっているわけでもありません。</div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <div class="quote">子どもの未来は、<br>まだ決まっていない。</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">音楽がくれるもの</span>
+              <h2>たとえプロにならなくても、<br>音楽は<span class="accent">たくさんの宝物</span>をくれます</h2>
+              <div class="stack">
+                <div class="bullet"><span class="icon">◎</span><span>自信を育てる</span></div>
+                <div class="bullet"><span class="icon">◎</span><span>表現する力を育てる</span></div>
+                <div class="bullet"><span class="icon">◎</span><span>親子の思い出をつくる</span></div>
+              </div>
+              <p class="lead small muted">結果だけでなく、その過程で育つものは、想像以上に大きいのです。</p>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <svg class="svg-wrap" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="親子の思い出のイラスト">
+                  <rect x="25" y="40" width="470" height="320" rx="32" fill="#F7FBFA"/>
+                  <circle cx="171" cy="156" r="42" fill="#FFD9C9"/>
+                  <path d="M123 228c0-31 22-56 49-56s49 25 49 56v47h-98v-47z" fill="#CFE8E5"/>
+                  <circle cx="329" cy="176" r="34" fill="#FFD9C9"/>
+                  <path d="M291 223c0-25 17-46 39-46s39 21 39 46v52h-78v-52z" fill="#F3C6C6"/>
+                  <path d="M216 240c30-22 54-21 78 0" stroke="#D9C8BE" stroke-width="8" stroke-linecap="round"/>
+                  <path d="M259 104l14 29 32 5-23 22 5 32-28-15-28 15 5-32-23-22 32-5 14-29z" fill="#F3C6C6"/>
+                  <rect x="119" y="285" width="281" height="22" rx="11" fill="#EDE4DD"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="card">
+            <div class="content">
+              <span class="eyebrow">最後に</span>
+              <h2>「続かなかったらどうしよう」<br>だけでなく、<br><span class="accent">「もし好きになったら？」</span></h2>
+              <p class="lead">その未来も、ほんの少しだけ想像してみてください。子どもの可能性は、親が思うよりずっと広いものです。</p>
+              <div class="highlight-box">子どもの音楽の思い出は、<strong>親子で一緒につくる宝物</strong>です。<br>その最初の一歩を、どうか楽しいものにしてあげてください。</div>
+            </div>
+            <div class="visual">
+              <div class="visual-card">
+                <div class="quote">お子さんの最初の一歩には、<br>心配と期待をバランスよく持つことが大切です。</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="dots" id="dots"></div>
+      <div class="controls">
+        <div class="hint">← → キー / スワイプ / ドットで移動</div>
+        <button class="btn" id="prevBtn" type="button">前へ</button>
+        <button class="btn primary" id="nextBtn" type="button">次へ</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const dotsWrap = document.getElementById('dots');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let index = 0;
+    let startX = 0;
+    let endX = 0;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot';
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `スライド ${i + 1}`);
+      dot.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(dot);
+    });
+
+    const dots = [...document.querySelectorAll('.dot')];
+
+    function update() {
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      const progress = ((index + 1) / slides.length) * 100;
+      progressFill.style.width = `${progress}%`;
+      progressText.textContent = `${index + 1} / ${slides.length}`;
+      prevBtn.disabled = index === 0;
+      nextBtn.textContent = index === slides.length - 1 ? '最初へ戻る' : '次へ';
+    }
+
+    function goTo(i) {
+      index = (i + slides.length) % slides.length;
+      update();
+    }
+
+    function next() {
+      if (index === slides.length - 1) {
+        goTo(0);
+      } else {
+        goTo(index + 1);
+      }
+    }
+
+    function prev() {
+      goTo(index - 1);
+    }
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        next();
+      }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        prev();
+      }
+      if (e.key === 'Home') goTo(0);
+      if (e.key === 'End') goTo(slides.length - 1);
+    });
+
+    const viewport = document.querySelector('.viewport');
+    viewport.addEventListener('touchstart', (e) => {
+      startX = e.changedTouches[0].clientX;
+    }, { passive: true });
+
+    viewport.addEventListener('touchend', (e) => {
+      endX = e.changedTouches[0].clientX;
+      const diff = endX - startX;
+      if (Math.abs(diff) < 40) return;
+      if (diff < 0) next();
+      if (diff > 0) prev();
+    }, { passive: true });
+
+    update();
+  </script>
+</body>
+</html>
